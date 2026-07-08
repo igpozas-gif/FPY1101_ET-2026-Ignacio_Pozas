@@ -30,7 +30,7 @@ def mostrar_menu():
 ''')
     try:
         eleccion = int(input("Ingrese su opción del menú: "))
-        if 6 < eleccion < 1:
+        if 0 < eleccion < 7:
             return eleccion
         print ("Ingrese una opción válida del menú")
         return -1
@@ -43,9 +43,29 @@ def pergaminos_escuela(escuela, hechizos, reservas):
     for codigo, datos in hechizos.items():
         if datos [1].lower() == escuela.lower():
             contador_pergaminos_escuela += reservas[codigo][1]
-            print ("total de pergaminos para la escuela '{escuela}', stock de pergaminos totales para la escuela {stock}")
+    print (f"total de pergaminos para la escuela '{escuela}', stock de pergaminos totales para la escuela {contador_pergaminos_escuela}")
 
-
+def busqueda_precio(precio_min, precio_max , hechizos, reservas):
+    hechizos_en_rango = []
+    for codigo, datos in hechizos.items():
+        precio, stock = reservas[codigo]
+        if precio_min <= precio <= precio_max and stock > 0:
+            hechizos_en_rango.append(f"{datos[0]}--{codigo}")
+    
+    if hechizos_en_rango:
+        for hechizo in hechizos_en_rango:
+            print (f"{hechizo}")
 
 while True:
-    mostrar_menu()
+
+    eleccion = mostrar_menu()
+    if eleccion == 1:
+        escuela = input("ingrese la escuela para conocer los pergaminos disponibles")
+        pergaminos_escuela(escuela, hechizos, reservas)
+    
+    elif eleccion == 2:
+        try:
+            precio_min = int(input("Ingrese el precio mínimo del hechizo que desea buscar"))
+            precio_max = int(input("Ingrese el precio máximo del hechizo que desea buscar"))
+        except ValueError:
+            print ("")
