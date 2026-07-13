@@ -53,6 +53,8 @@ def busqueda_precio(precio_min, precio_max , hechizos, reservas):
             hechizos_en_rango.append(f"{datos[0]}--{codigo}")
     
     if hechizos_en_rango:
+        hechizos_en_rango.sort()
+        print ("Hechizos disponibles en ese rango de precios: ")
         for hechizo in hechizos_en_rango:
             print (f"{hechizo}")
 
@@ -64,8 +66,14 @@ while True:
         pergaminos_escuela(escuela, hechizos, reservas)
     
     elif eleccion == 2:
-        try:
-            precio_min = int(input("Ingrese el precio mínimo del hechizo que desea buscar"))
-            precio_max = int(input("Ingrese el precio máximo del hechizo que desea buscar"))
-        except ValueError:
-            print ("")
+        while True:
+            try:
+                precio_min = int(input("Ingrese el precio mínimo del hechizo que desea buscar"))
+                precio_max = int(input("Ingrese el precio máximo del hechizo que desea buscar"))
+                if precio_min < 0 or precio_max < 0 or precio_max < precio_min:
+                    print ("debe ingresar valores válidos para crear un rango")
+                else:
+                    busqueda_precio(precio_min, precio_max,hechizos, reservas)
+                    break
+            except ValueError:
+                print ("Ingrese valores válidos para los rangos")
