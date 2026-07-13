@@ -58,6 +58,65 @@ def busqueda_precio(precio_min, precio_max , hechizos, reservas):
         for hechizo in hechizos_en_rango:
             print (f"{hechizo}")
 
+def buscar_codigo(codigo_hechizo_buscar):
+    return codigo_hechizo_buscar.upper() in reservas
+
+def actualizar_precio(codigo, precio_a_asignar, reservas):
+    if buscar_codigo(codigo):
+        reservas [codigo] = [precio_a_asignar , reservas[codigo][1]]
+        return True
+    return False
+
+def valida_codigo(codigo):
+    if buscar_codigo(codigo):
+        print ("Ese código de hechizo ya existe")
+    else:
+        if not valida_nombre(codigo):
+            print ("El código no debe estar vacío ni ser solo espacios en blanco")
+        else:
+            return True
+    return False
+
+def valida_nombre(nombre):
+    if len(nombre) < 0 or nombre.strip() == "":
+        return False
+    return True
+
+def valida_escuela(escuela_hechizo):
+    return escuela_hechizo.lower() in ["elemental" ,"arcana" , "oscura"]
+        
+
+def valida_enteros_mayores(numero):
+    try:
+        numero = int(numero) 
+        return numero > 0
+    except ValueError:
+        return False
+
+
+def valida_rareza_hechizo(rareza_hechizo):
+    return rareza_hechizo.upper() in ["C" , "R" , "L"] 
+
+    
+def valida_es_prohibido(es_prohibido):
+    return es_prohibido.lower() in ["s","n"]
+
+def valida_enteros_iguales (stock):
+    try:
+        if not int(stock) or int(stock) < 0:
+            print ("Ingrese un valor entero mayor que 0")
+        else:
+            return True
+    except ValueError:
+        print ("Ingrese números válidos")
+
+def agregar_hechizos(codigo, nombre, escuela, poder, rareza, es_prohibido, creador, precio, stock, hechizos, reservas):
+    if buscar_codigo(codigo):
+        return False
+    hechizos[codigo] = [nombre, escuela, poder, rareza, es_prohibido, creador]
+    reservas[codigo] = [precio,stock]
+    return True
+
 while True:
 
     eleccion = mostrar_menu()
@@ -77,3 +136,73 @@ while True:
                     break
             except ValueError:
                 print ("Ingrese valores válidos para los rangos")
+    elif eleccion == 3:
+        while True:
+            try:
+                codigo_hechizo_buscar = input("ingrese el código del hechizo que desea cambiar")
+                if not codigo_hechizo_buscar:
+                    print ("No existe un hechizo con ese código")
+                else:
+                    precio_a_asignar = int(input("Ingrese el nuevo precio del hechizo"))
+                    if precio_a_asignar < 0:
+                        print ("El precio a asignar debe ser un número positivo mayor a 0")
+                    else:
+                        if actualizar_precio(codigo_hechizo_buscar, precio_a_asignar, reservas):
+                            print ("Precio actualizado exitosamente")
+                        else:
+                            print ("error al actualizar el precio")
+                reiteracion = input("¿Desea continuar actualizando precios? (s/n)")
+                if reiteracion.lower == "n":
+                    break
+            except ValueError:
+                print ("Por favor ingrese valores válidos")
+    
+    elif eleccion == 4:
+        codigo_hechizo_buscar = input("ingrese el código del hechizo a agregar")
+        if not valida_codigo(codigo_hechizo_buscar):
+            print ("Nombre inválido o ya existe")
+            continue
+
+        nombre_hechizo = input("Ingrese el nombre del hechizo que desea agregar")
+        if not valida_nombre(nombre_hechizo):
+            print ("Nombre inválido")
+            continue
+
+        escuela_hechizo = input("Ingrese la escuela a la que pertenece el nuevo hechizo"). lower()
+        if not valida_escuela(escuela_hechizo):
+            print ("Nombbre de escuela inválida, debe ser, elemental, arcana o oscura")
+            continue
+
+        poder_hechizo = input ("Ingrese el poder del hechizo")
+        if not valida_enteros_mayores(poder_hechizo):
+            print ("Valor de poder inválido, debe ser mayor a 0")
+            continue
+
+        rareza = input ("Ingrese la rareza del hechizo")
+        if not valida_rareza_hechizo(rareza):
+            print ("Nivel de rareza inválido, debe ser C, R o L")
+            continue
+
+        es_prohibido = input("Ingrese si el hechizo es prohibido (s/n): ")
+        if not valida_es_prohibido(es_prohibido):
+            print ("Ingrese un valor valor válido s o n ")
+            continue
+            
+
+        creador = input("Ingrese el nombre del creador del hechizo")
+        if not valida_nombre(creador):
+            print ("Ingrese un nombre válido y no vacío")
+            continue 
+
+        precio = int(input("ingrese el valor del hezhizo"))
+        if not valida_enteros_mayores(precio):
+            print ("El precio debe ser un número entero mayor que 0")
+            continue            
+
+        stock = int(input("Ingrese el stock de pergaminos del hechizo"))
+        if not valida_enteros_iguales (stock):
+            print ("El stock debe ser un número entero")
+            continue
+        
+        agregar_hechizos(codigo_hechizo_buscar, nombre_hechizo, escuela_hechizo, poder_hechizo, rareza, es_prohibido, creador, precio, stock, hechizos, reservas)
+        print ("EL hechizo fue creado con éxito")
