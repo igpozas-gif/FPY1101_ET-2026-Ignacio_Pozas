@@ -117,6 +117,13 @@ def agregar_hechizos(codigo, nombre, escuela, poder, rareza, es_prohibido, cread
     reservas[codigo] = [precio,stock]
     return True
 
+def eliminar_hechizo(hechizo_eliminar, hechizos, reservas):
+    if buscar_codigo(hechizo_eliminar):
+        del hechizos [hechizo_eliminar]
+        del reservas [hechizo_eliminar]
+        return True
+    return False
+
 while True:
 
     eleccion = mostrar_menu()
@@ -206,3 +213,14 @@ while True:
         
         agregar_hechizos(codigo_hechizo_buscar, nombre_hechizo, escuela_hechizo, poder_hechizo, rareza, es_prohibido, creador, precio, stock, hechizos, reservas)
         print ("EL hechizo fue creado con éxito")
+
+    elif eleccion == 5:
+        hechizo_eliminar = input ("Ingrese el código del hechizo que desea eliminar")
+        if not eliminar_hechizo(hechizo_eliminar, hechizos, reservas):
+            print ("No se ha encontrado el hechizo para ser eliminado")
+        else:
+            print ("El hechizo ha sido eliminado con éxito")
+    
+    elif eleccion == 6:
+        print ("Gracias por usar el software de Grimorios Astralis")
+        exit ()
